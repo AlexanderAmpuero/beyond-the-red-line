@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond the Red Line: A Five-Minute Spell-Checker Simulation for Teachers</title>
-<meta name="description" content="A five-minute interactive simulation for K-12 teachers: write as a student who speaks Multicultural Toronto English and see which words the spell-checker decides are wrong.">
+<meta name="description" content="A short interactive simulation for Grade 7–12 English teachers: write as a student who speaks Multicultural Toronto English and see which words the spell-checker decides are wrong.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
@@ -38,12 +38,13 @@ h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
 h3{font-size:1.25rem}
 p{margin:0 0 1em}
 button{font:inherit;color:inherit}
-.btn{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--line);background:var(--ink-3);color:var(--text);padding:.55em 1em;border-radius:999px;cursor:pointer;font-weight:700;font-size:.95rem;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--line);background:var(--ink-3);color:var(--text);padding:.5em .95em;border-radius:5px;cursor:pointer;font-weight:700;font-size:.95rem;text-decoration:none}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{background:#f0c272}
 .btn.ghost{background:transparent}
-.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.kicker{font:italic 400 1.05rem/1.3 var(--display);color:var(--accent);margin-bottom:18px}
+.eyebrow{font:italic 400 1rem/1.2 var(--display);color:var(--accent);margin:0 0 8px}
 .cite{color:var(--muted);font-size:.9em;white-space:nowrap}
 .note{color:var(--muted);font-size:.9rem}
 
@@ -53,29 +54,33 @@ button{font:inherit;color:inherit}
 @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
 /* ---------- hero ---------- */
-header.hero{padding:72px 0 56px;border-bottom:1px solid var(--line);background:radial-gradient(1200px 500px at 85% -10%,rgba(230,180,94,.10),transparent 60%)}
+header.hero{padding:84px 0 64px;border-bottom:1px solid var(--line)}
 .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);max-width:13ch}
 .hero .lede{font-size:clamp(1.1rem,1.8vw,1.3rem);max-width:58ch;margin-top:26px;color:#ddd7cc}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 30px;color:var(--muted);font-size:.95rem;padding:0;list-style:none}
-.hero-meta li::before{content:"·";margin-right:8px;color:var(--accent)}
-.hero-meta li:first-child::before{content:none}
+.hero-note{color:var(--muted);font-size:.95rem;max-width:58ch;margin:22px 0 28px}
+.squig{cursor:context-menu;outline:none}
+.byline{display:none;position:absolute;left:-.1em;top:calc(100% + 12px);z-index:5;white-space:nowrap;background:#2c2e33;border:1px solid #4a4d55;border-radius:8px;padding:5px;box-shadow:0 16px 40px rgba(0,0,0,.55);font:400 .95rem/1 var(--doc);letter-spacing:0;color:#fff}
+.byline::before{content:"";display:block;padding:8px 14px;border-radius:5px;background:#3b63d1;position:absolute;inset:5px;z-index:-1}
+.byline{padding:13px 19px}
+.squig:hover .byline,.squig:focus .byline{display:block;animation:pop .14s ease-out}
+.squig:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
 /* ---------- step heads ---------- */
 section.step{padding:64px 0;border-bottom:1px solid var(--line)}
-.step-head{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline;margin-bottom:26px}
-.step-num{font-family:var(--display);font-size:1rem;width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent);font-weight:700;align-self:center}
-.step-head p{grid-column:2;max-width:68ch;color:#d6d0c5;margin:8px 0 0}
+.step-head{margin-bottom:30px;max-width:70ch}
+.step-head p:not(.eyebrow){color:#d6d0c5;margin:12px 0 0}
 
 /* ---------- prompt picker ---------- */
-.picker{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.picker button{border:1px solid var(--line);background:transparent;padding:.5em 1em;border-radius:999px;cursor:pointer;font-weight:700;font-size:.92rem;color:var(--muted)}
-.picker button[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
-.picker button:hover{border-color:var(--accent)}
+.picker{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.picker button{border:0;border-bottom:2px solid transparent;background:transparent;padding:.5em 0 .6em;margin-bottom:-1px;cursor:pointer;font-weight:700;font-size:.95rem;color:var(--muted)}
+.picker button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.picker button:hover{color:var(--text)}
 
 /* ---------- simulator ---------- */
 .sim{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:22px;align-items:start}
 @media (max-width:900px){.sim{grid-template-columns:1fr}}
-.task{background:var(--ink-2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:14px 18px;margin-bottom:14px;font-size:.98rem}
+.task{margin:0 0 16px;font-size:1rem;color:#ddd7cc;max-width:62ch}
 .task strong{color:var(--accent)}
 .wp{border-radius:var(--radius);overflow:hidden;border:1px solid #3a3f4b;background:#2b2e35;box-shadow:0 24px 60px -24px rgba(0,0,0,.7)}
 .wp-title{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#33363e;font:600 .8rem/1 var(--doc);color:#cfcac2}
@@ -195,14 +200,14 @@ section.step{padding:64px 0;border-bottom:1px solid var(--line)}
 .summary-line{margin-top:10px;color:#d6d0c5}
 
 /* cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--ink-2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 10px}
+.cards,.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px}
+@media (max-width:760px){.cards,.kit{grid-template-columns:1fr}}
+.card{border-top:1px solid #4a4f5c;padding:18px 0 0}
 .card h3{margin-bottom:10px}
-.card .big{font:700 1.05rem/1.4 var(--body);color:var(--accent);margin-bottom:8px}
+.card .big{font:italic 500 1.15rem/1.4 var(--display);color:var(--accent);margin-bottom:10px}
 .card p{font-size:.98rem;color:#dcd6cb}
 
 /* toolkit */
-.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .kit .card ol,.kit .card ul{padding-left:1.2em;margin:0 0 1em;font-size:.97rem;color:#dcd6cb}
 .kit .card li{margin-bottom:6px}
 .path{font:600 .9rem/1.5 var(--body);color:var(--text)}
@@ -250,15 +255,11 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 
 <header class="hero pk-hide">
   <div class="wrap">
-    <p class="kicker">For K-12 English &amp; Language Arts teachers</p>
-    <h1>Who does your screen assume <span class="squig">you</span> are?</h1>
-    <p class="lede">Your students write in Word and Google Docs every day, and many of them are taught to fix every red underline. In the next five minutes you'll write as one of them: a student whose everyday English is <strong>Multicultural Toronto English</strong>. Watch which words the screen decides are mistakes, and count what it costs to argue back.</p>
-    <ul class="hero-meta">
-      <li>About 5 minutes</li>
-      <li>Works with a keyboard</li>
-      <li>Based on a click audit of Word for Mac 16.88</li>
-    </ul>
-    <a class="btn primary" href="#simulate">Start writing ↓</a>
+    <p class="kicker">For English teachers, Grades 7 to 12</p>
+    <h1>Who does your screen assume <span class="squig" tabindex="0" aria-describedby="byline">you<span class="byline" role="tooltip" id="byline">by Sasha Ampuero</span></span> are?</h1>
+    <p class="lede">Your students write in Word and Google Docs every day, and many of them are taught to fix every red underline. For a few minutes, you'll write as one of them: a student whose everyday English is <strong>Multicultural Toronto English</strong>. Watch which words the screen decides are mistakes, and count what it costs to argue back.</p>
+    <p class="hero-note">Built from a click audit of Microsoft Word for Mac 16.88. No sign-up, nothing saved, and your students' sentences never leave your browser.</p>
+    <a class="btn primary" href="#simulate">Start writing</a>
   </div>
 </header>
 
@@ -266,7 +267,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 <section class="step pk-hide" id="simulate" aria-labelledby="h-sim">
   <div class="wrap">
     <div class="step-head">
-      <span class="step-num" aria-hidden="true">1</span>
+      <p class="eyebrow">Step one</p>
       <h2 id="h-sim">Write as your student</h2>
       <p>This is a mock word processor. Its red underlines follow what Microsoft Word actually flagged in a recorded test, and its menus take the same number of clicks. Click or right-click any underlined word.</p>
     </div>
@@ -344,7 +345,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 <section class="step pk-hide" id="reveal" aria-labelledby="h-rev">
   <div class="wrap">
     <div class="step-head">
-      <span class="step-num" aria-hidden="true">2</span>
+      <p class="eyebrow">Step two</p>
       <h2 id="h-rev">Now look again without the line</h2>
       <p>Same student, same words. The only difference is whether the screen is judging them.</p>
     </div>
@@ -360,7 +361,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 <section class="step pk-hide" id="why" aria-labelledby="h-why">
   <div class="wrap">
     <div class="step-head">
-      <span class="step-num" aria-hidden="true">3</span>
+      <p class="eyebrow">Step three</p>
       <h2 id="h-why">Why it matters for your students</h2>
       <p>The red underline looks like a neutral helper, but it is a set of decisions about whose English counts. Here is what the simulator was showing you.</p>
     </div>
@@ -392,13 +393,13 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 <section class="step" id="toolkit" aria-labelledby="h-kit">
   <div class="wrap">
     <div class="step-head">
-      <span class="step-num" aria-hidden="true">4</span>
+      <p class="eyebrow">Step four</p>
       <h2 id="h-kit">For your classroom on Monday</h2>
       <p>The goal isn't to ban spell-check. It's to make proofreading a choice students make at the end, not a judgment the screen hands down while they're still thinking.</p>
     </div>
     <div class="kit">
       <article class="card">
-        <h3>1 · Turn the line off while students draft</h3>
+        <h3>Turn the line off while students draft</h3>
         <p><b>Google Docs</b></p>
         <p class="path">Tools<span class="sep">›</span>Spelling and grammar<span class="sep">›</span>clear “Show spelling suggestions” and “Show grammar suggestions”</p>
         <p><b>Word for Mac</b></p>
@@ -410,7 +411,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
         <p class="note">Menu names can change between versions. Checked against Google and Microsoft support pages, November 2026.</p>
       </article>
       <article class="card">
-        <h3>2 · Make proofreading a last, chosen step</h3>
+        <h3>Make proofreading the last step, and a chosen one</h3>
         <ul>
           <li>Draft with checking off, then turn it on for one editing pass at the end.</li>
           <li>During that pass, students decide on each flag: <b>keep</b> it (a deliberate choice), <b>fix</b> it (a real typo) or <b>ask</b> about it.</li>
@@ -418,7 +419,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
         </ul>
       </article>
       <article class="card">
-        <h3>3 · Build a class dictionary</h3>
+        <h3>Build a class dictionary</h3>
         <ul>
           <li>Treat “Add to Dictionary” as a way of saying “this word is real.” Let students add their words to it.</li>
           <li>Keep a shared class word list with meanings and where each word comes from (Somali, Jamaican, Arabic, Tagalog, and so on).</li>
@@ -426,7 +427,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
         </ul>
       </article>
       <article class="card">
-        <h3>4 · Grade for purpose, not just “correctness”</h3>
+        <h3>Grade for purpose, not just “correctness”</h3>
         <ul>
           <li>Separate an <b>editing conventions</b> criterion from <b>voice and audience</b>, so a flagged word isn't automatically an error.</li>
           <li>Add a line such as “uses language choices, including home Englishes, purposefully for the audience.” This is code-meshing in a rubric <span class="cite">(Young et al., 2014)</span>.</li>
@@ -441,7 +442,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 <section class="step pk-hide" id="explore" aria-labelledby="h-exp">
   <div class="wrap">
     <div class="step-head">
-      <span class="step-num" aria-hidden="true">+</span>
+      <p class="eyebrow">If you have a few more minutes</p>
       <h2 id="h-exp">Keep exploring</h2>
       <p>The research behind the simulator, for anyone who wants to go further.</p>
     </div>
@@ -520,7 +521,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
     <p class="by">Made by Sasha Ampuero</p>
     <p>ISP350H5: Writing Technologies, University of Toronto Mississauga, Fall 2026. This page remediates an academic essay, “Who Does Your Screen Assume You Are? A Rhetorical Analysis of Microsoft Word's Spell-Checker,” for teachers <span class="cite">(Bolter, 2001)</span>.</p>
     <p><b>Credits.</b> The mock word processor is a generic imitation built for this page. It is not made by or affiliated with Microsoft. Word list: Hunspell en_US dictionary (SCOWL), used under its open-source licence. Typefaces: Fraunces and Atkinson Hyperlegible (SIL Open Font License), via Google Fonts. No images, audio or video are used.</p>
-    <p><b>Accessibility.</b> Every flagged word is listed as a button beside the document, so the simulation doesn't depend on seeing red. Menus and the language dialog work with the keyboard (arrow keys, Enter, Escape), and animations turn off if your device asks for reduced motion.</p>
+    <p><b>Accessibility.</b> A page complaining about red underlines that only worked if you could see red would be a bit rich, so every flagged word is also listed as a button beside the document. The menus and the language dialog work from the keyboard (arrow keys, Enter, Escape), and the squiggles hold still if your device asks for reduced motion. Your browser's own spell-checker is switched off on this page. It seemed only fair.</p>
     <!-- AI use statement: to be added -->
   </div>
 </footer>
@@ -761,12 +762,12 @@ function wireMenuKeys(menu){
 }
 wireMenuKeys($('#ctx')); wireMenuKeys($('#toolsMenu'));
 
-function openCtx(idx, anchor, fromKeyboard){
+function openCtx(idx, anchor, fromKeyboard, counted = true){
   closeMenus(false);
   const f = flags[idx]; if (!f) return;
   const span = editor.querySelector(`.flag[data-i="${idx}"]`);
   if (span) span.classList.add('active');
-  click(1);
+  if (counted) click(1);
   const w = norm(f.word);
   let sugg = AUDIT_SUGG[w] || null, fromList = false;
   if (!sugg){ sugg = suggest(w); fromList = true; }
@@ -784,7 +785,7 @@ function openCtx(idx, anchor, fromKeyboard){
   placeMenu(m, (span || anchor || editor).getBoundingClientRect());
   openMenu = m;
   menuItems(m)[0]?.focus({preventScroll:true});
-  log(`Opened the spelling menu on “<b>${esc(f.word)}</b>”. <i>1 click.</i>`, "hot");
+  log(`Opened the spelling menu on “<b>${esc(f.word)}</b>”. <i>${counted ? "1 click." : "Alt+F7, not counted."}</i>`, "hot");
 }
 function ctxAction(idx, act, s){
   const f = flags[idx]; if (!f) return closeMenus();
@@ -1012,7 +1013,7 @@ function nextFlag(){
   if (!flags.length){ toast(S.proofing ? "No flagged words." : "Spell-check is off."); return; }
   flagCursor = (flagCursor + 1) % flags.length;
   const b = $('#flaglist').querySelectorAll('button')[flagCursor];
-  openCtx(flagCursor, b, true);
+  openCtx(flagCursor, b, true, false);
 }
 $('#nextFlag').addEventListener('click', nextFlag);
 
