@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beyond the Red Line: A Five-Minute Spell-Checker Simulation for Teachers</title>
+<title>Beyond the Red Line: A Spell-Checker Simulation for Teachers</title>
 <meta name="description" content="A short interactive simulation for Grade 7–12 English teachers: write as a student who speaks Multicultural Toronto English and see which words the spell-checker decides are wrong.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,8 +29,6 @@ body{margin:0;background:var(--ink);color:var(--text);font:400 1.0625rem/1.6 var
 a{color:var(--accent)}
 a:hover{color:#f3cd88}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:6px;z-index:100;font-weight:700}
-.skip:focus{left:8px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;letter-spacing:-.01em;margin:0}
@@ -220,9 +218,6 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--accent);font-family:var(--body)}
 details[open] summary::after{content:"–"}
 details .inner{padding:0 20px 18px;color:#dcd6cb}
-.forms{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;font:400 1.3rem/1.6 var(--doc)}
-.forms span{background:var(--paper);color:var(--paper-text);padding:4px 12px;border-radius:6px}
-.forms span.flag{background-color:var(--paper)}
 table{border-collapse:collapse;width:100%;font-size:.93rem}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--accent);font-weight:700}
@@ -237,39 +232,27 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-@media print{
-  body{background:#fff;color:#000;font-size:11pt}
-  body.print-kit .pk-hide{display:none!important}
-  .btn,.picker{display:none!important}
-  section.step{border:0;padding:12px 0}
-  .card{border:1px solid #999;background:#fff;color:#000;break-inside:avoid}
-  .card p,.kit .card li,.path{color:#000}
-  .card .big,.kicker,th{color:#000}
-  h2,h3{color:#000}
-  a{color:#000}
-}
 </style>
 </head>
 <body>
-<a class="skip" href="#simulate">Skip to the simulation</a>
 
-<header class="hero pk-hide">
+<header class="hero">
   <div class="wrap">
     <p class="kicker">For English teachers, Grades 7 to 12</p>
     <h1>Who does your screen assume <span class="squig" tabindex="0" aria-describedby="byline">you<span class="byline" role="tooltip" id="byline">by Sasha Ampuero</span></span> are?</h1>
-    <p class="lede">Your students write in Word and Google Docs every day, and many of them are taught to fix every red underline. For a few minutes, you'll write as one of them: a student whose everyday English is <strong>Multicultural Toronto English</strong>. Watch which words the screen decides are mistakes, and count what it costs to argue back.</p>
-    <p class="hero-note">Built from a click audit of Microsoft Word for Mac 16.88. No sign-up, nothing saved, and your students' sentences never leave your browser.</p>
+    <p class="lede">Today, your students use Word or Google Docs every day, and many of them are taught to fix every red underline. On this page, you will write as one of them: a student whose everyday English is <strong>Multicultural Toronto English</strong>. Watch which words your Word software identifies as “mistakes,” and count what it costs to argue back.</p>
+    <p class="hero-note">Built from a click audit of Microsoft Word for Mac 16.88.</p>
     <a class="btn primary" href="#simulate">Start writing</a>
   </div>
 </header>
 
 <main id="main">
-<section class="step pk-hide" id="simulate" aria-labelledby="h-sim">
+<section class="step" id="simulate" aria-labelledby="h-sim">
   <div class="wrap">
     <div class="step-head">
       <p class="eyebrow">Step one</p>
       <h2 id="h-sim">Write as your student</h2>
-      <p>This is a mock word processor. Its red underlines follow what Microsoft Word actually flagged in a recorded test, and its menus take the same number of clicks. Click or right-click any underlined word.</p>
+      <p>This is a mock word processor. Its red underlines follow what Microsoft Word actually flagged in a recorded test (documented below), and its menus take the same number of clicks found during the development of this website. Click or right-click any underlined word.</p>
     </div>
 
     <div class="picker" role="group" aria-label="Choose a starting draft">
@@ -325,7 +308,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
           </div>
           <div class="pbar" role="img" id="pbar" aria-label="Planning bar"><div class="you" id="pYou" style="flex-grow:1"></div><div class="screen" id="pScreen" style="flex-grow:0"></div></div>
           <div class="pbar-legend"><span><i style="background:#cfc7b8"></i>Words you added: <b id="nWords">0</b></span><span><i style="background:var(--red)"></i>Spell-checker clicks</span></div>
-          <p class="note" style="margin-top:8px">Planning bar: your own session, words you wrote against clicks the screen asked for. It's an illustration, not a test result.</p>
+          <p class="note" style="margin-top:8px">Planning bar: Not an official test result, but an illustration showing how many words you typed, and how many clicks the Word processor asked for (add to dictionary, suggestions, etc.)</p>
         </section>
         <section>
           <h3>Flagged words</h3>
@@ -342,7 +325,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
   </div>
 </section>
 
-<section class="step pk-hide" id="reveal" aria-labelledby="h-rev">
+<section class="step" id="reveal" aria-labelledby="h-rev">
   <div class="wrap">
     <div class="step-head">
       <p class="eyebrow">Step two</p>
@@ -358,33 +341,33 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
   </div>
 </section>
 
-<section class="step pk-hide" id="why" aria-labelledby="h-why">
+<section class="step" id="why" aria-labelledby="h-why">
   <div class="wrap">
     <div class="step-head">
       <p class="eyebrow">Step three</p>
       <h2 id="h-why">Why it matters for your students</h2>
-      <p>The red underline looks like a neutral helper, but it is a set of decisions about whose English counts. Here is what the simulator was showing you.</p>
+      <p>The red underline looks like a neutral helper, but it is a set of decisions about whose English counts. Here is what our simulator was showing you.</p>
     </div>
     <div class="cards">
       <article class="card">
         <h3>The line follows what looks English, not what's wrong</h3>
         <p class="big">“mans”, “bare”, “ting” and “fam” passed. “Wallahi” and “ahlie” didn't.</p>
-        <p>Word doesn't understand MTE. The words that passed just happen to be spelled like standard English words (man, bare, a “ting” sound, fam). <i>Wallahi</i>, an oath meaning “I swear” that came into Toronto English from Somali and, before that, Arabic, gets flagged, and so does <i>ahlie</i>, a tag like “right?” <span class="cite">(Anderson, 2019)</span>. The flags land on the words that don't look like standard English, including an oath your students may use every day.</p>
+        <p>Word doesn't understand MTE. The words that passed just happen to be spelled like standard English words. <i>Wallahi</i> (“I swear,” from Somali and Arabic) and <i>ahlie</i> (“right?”) don't look English, so they get flagged <span class="cite">(Anderson, 2019)</span>.</p>
       </article>
       <article class="card">
         <h3>The menu is a map</h3>
         <p class="big">Four Englishes. No MTE, no Somali, no Jamaican Patois.</p>
-        <p>Selfe and Selfe argue that interfaces are “cultural maps” that present their designers' values as plain fact <span class="cite">(1994, p. 485)</span>. In 1994, WordPerfect put other languages under an item labelled “Other” <span class="cite">(p. 489)</span>. In 2026, Word's language list offers English for Australia, Canada, the UK and the US. A student whose English isn't on the map can't tell the software what English they speak.</p>
+        <p>Selfe and Selfe argue that interfaces are “cultural maps” that present their designers' values as plain fact <span class="cite">(1994, p. 485)</span>. In 1994, WordPerfect put other languages under an item labelled “Other” <span class="cite">(p. 489)</span>. In 2026, Word's language list offers English for Australia, Canada, the UK and the US. A student whose English isn't on the map can't tell the software what English they speak. Notably, we noticed that Somali and Jamaican Patois are not listed.</p>
       </article>
       <article class="card">
         <h3>Every flag is a detour</h3>
         <p class="big" id="detourLine">Every click you spent was a click not spent on the idea.</p>
-        <p>Haas found that writers using word processors did less <i>conceptual</i> planning (shaping arguments, structure and meaning) and more local, sentence-level planning than writers using pen and paper <span class="cite">(1996, p. 96)</span>. Haas didn't study spell-checkers. The claim here is an extension of her work: a red underline is an invitation to stop shaping the argument and start fixing a word.</p>
+        <p>Haas found that writers on word processors did less <i>conceptual</i> planning (ideas, structure, meaning) and more sentence-level planning than writers using pen and paper <span class="cite">(1996, p. 96)</span>. She didn't study spell-checkers, but the underline pushes the same way: away from the argument, toward a single word.</p>
       </article>
       <article class="card">
         <h3>What the student hears</h3>
         <p class="big">“The way I talk is a mistake.”</p>
-        <p>Milroy and Milroy describe standard-language ideology as the suppression of “optional variability” in language <span class="cite">(1985, p. 8)</span>. Young argues that a dialect doesn't make its speakers vulnerable; people's attitudes toward it do <span class="cite">(2010)</span>, and he makes the case for <i>code-meshing</i>, which lets students blend their home English with academic English instead of switching it off <span class="cite">(Young et al., 2014)</span>. An automatic underline repeats the opposite message on every draft.</p>
+        <p>Milroy and Milroy call standard-language ideology the suppression of “optional variability” <span class="cite">(1985, p. 8)</span>. Young argues the problem is attitudes toward a dialect, not the dialect itself <span class="cite">(2010)</span>, and calls for <i>code-meshing</i>: blending home English with academic English <span class="cite">(Young et al., 2014)</span>. An automatic underline says the opposite on every draft.</p>
       </article>
     </div>
   </div>
@@ -411,64 +394,28 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
         <p class="note">Menu names can change between versions. Checked against Google and Microsoft support pages, November 2026.</p>
       </article>
       <article class="card">
-        <h3>Make proofreading the last step, and a chosen one</h3>
+        <h3>An idea for classrooms—Make proofreading the last step, and a chosen one</h3>
         <ul>
           <li>Draft with checking off, then turn it on for one editing pass at the end.</li>
           <li>During that pass, students decide on each flag: <b>keep</b> it (a deliberate choice), <b>fix</b> it (a real typo) or <b>ask</b> about it.</li>
           <li>Ask students to note one word they kept on purpose and why. That turns a correction into a rhetorical decision.</li>
         </ul>
       </article>
-      <article class="card">
-        <h3>Build a class dictionary</h3>
-        <ul>
-          <li>Treat “Add to Dictionary” as a way of saying “this word is real.” Let students add their words to it.</li>
-          <li>Keep a shared class word list with meanings and where each word comes from (Somali, Jamaican, Arabic, Tagalog, and so on).</li>
-          <li>Students can add the list to their own custom dictionaries, so the screen stops flagging words the class has agreed on.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <h3>Grade for purpose, not just “correctness”</h3>
-        <ul>
-          <li>Separate an <b>editing conventions</b> criterion from <b>voice and audience</b>, so a flagged word isn't automatically an error.</li>
-          <li>Add a line such as “uses language choices, including home Englishes, purposefully for the audience.” This is code-meshing in a rubric <span class="cite">(Young et al., 2014)</span>.</li>
-          <li>Start a unit with this page: show students the test sentence and ask why “mans” passed and “Wallahi” didn't.</li>
-        </ul>
-      </article>
     </div>
-    <div class="toolrow" style="margin-top:20px"><button type="button" class="btn primary" id="printKit">Print this toolkit</button></div>
   </div>
 </section>
 
-<section class="step pk-hide" id="explore" aria-labelledby="h-exp">
+<section class="step" id="explore" aria-labelledby="h-exp">
   <div class="wrap">
     <div class="step-head">
-      <p class="eyebrow">If you have a few more minutes</p>
       <h2 id="h-exp">Keep exploring</h2>
-      <p>The research behind the simulator, for anyone who wants to go further.</p>
+      <p>The research behind the simulator, for detailed information on the sourcing of information.</p>
     </div>
-
-    <details>
-      <summary>Before the red line: 500 ways to spell “such”</summary>
-      <div class="inner">
-        <p>Before dictionaries fixed English spelling in the eighteenth century, writers spelled the way their region spoke. Horobin counts some five hundred recorded spellings of <i>such</i> in Middle English texts. Many were easy for readers of other dialects to recognize <span class="cite">(Horobin, 2013, p. 82)</span>.</p>
-        <div class="forms" id="meForms" aria-live="polite"></div>
-        <button type="button" class="btn" id="meBtn" aria-pressed="false">Run today's spell-checker on them</button>
-        <p class="note" id="meNote" style="margin-top:10px"></p>
-      </div>
-    </details>
-
-    <details>
-      <summary>The case for the red line</summary>
-      <div class="inner">
-        <p>Spell-checkers exist for real reasons. Standard spelling lets texts be read by anyone trained in the same system, which matters for public and commercial writing <span class="cite">(Horobin, 2013, p. 37)</span>. For some English language learners and students with dyslexia, an automatic flag can take on surface work so they can focus on ideas.</p>
-        <p>The problem isn't the tool. It's the <i>default</i>: one dictionary, always on, treating every unfamiliar word as an error. That's why the toolkit above changes <i>when</i> students proofread instead of telling them never to.</p>
-      </div>
-    </details>
 
     <details>
       <summary>The click audit behind the simulator</summary>
       <div class="inner">
-        <p>Conducted November 15, 2026, in Microsoft Word for Mac, version 16.88 (Microsoft 365), in a new blank document with the default proofing language set to English (Canada). Clicks were counted from the first click to the final confirmation. Windows and web versions may differ.</p>
+        <p>Word for Mac 16.88 (Microsoft 365), English (Canada), November 15, 2026. Windows and web versions may differ.</p>
         <div style="overflow-x:auto">
         <table>
           <thead><tr><th scope="col">Test</th><th scope="col">Finding</th></tr></thead>
@@ -485,16 +432,14 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
           </tbody>
         </table>
         </div>
-        <p class="note" style="margin-top:12px">How the simulator decides: words from the audit are flagged or passed exactly as Word did. Any other word is checked against an open-source English word list with Canadian spellings allowed, so results for your own sentences are close to Word's but not identical. Suggestions for words outside the audit come from that word list, not from Word.</p>
       </div>
     </details>
 
     <details>
       <summary>Who speaks Multicultural Toronto English?</summary>
       <div class="inner">
-        <p>Derek Denis, a linguist at the University of Toronto Mississauga, describes MTE as a <i>multiethnolect</i>: a local way of speaking that draws words from many of the city's communities, including Jamaican, Somali and Arabic. In his view, young people using it are speaking the dialect they grew up with, not showing a language deficiency <span class="cite">(Anderson, 2019)</span>.</p>
+        <p>Derek Denis, a linguist at the University of Toronto Mississauga, describes MTE as a <i>multiethnolect</i>: a Toronto way of speaking that borrows from many of the city's communities, including Jamaican, Somali and Arabic <span class="cite">(Anderson, 2019)</span>.</p>
         <blockquote>“These kids are simply speaking the dialect they learned.” <span class="cite">(Denis, quoted in Anderson, 2019)</span></blockquote>
-        <p>For a teacher, that reframes the red underline. A flag on <i>wallahi</i> isn't catching a mistake. It's marking a student as speaking the wrong English.</p>
       </div>
     </details>
 
@@ -505,7 +450,6 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
         <p>Anderson, S. (2019, October 2). Do you know Toronto slang? <i>University of Toronto Magazine</i>. <a href="https://magazine.utoronto.ca/research-ideas/culture-society/do-you-know-toronto-slang/">magazine.utoronto.ca</a></p>
         <p>Bolter, J. D. (2001). <i>Writing space: Computers, hypertext, and the remediation of print</i> (2nd ed.). Lawrence Erlbaum Associates.</p>
         <p>Haas, C. (1996). <i>Writing technology: Studies on the materiality of literacy</i>. Lawrence Erlbaum Associates.</p>
-        <p>Horobin, S. (2013). <i>Does spelling matter?</i> Oxford University Press.</p>
         <p>Milroy, J., &amp; Milroy, L. (1985). <i>Authority in language: Investigating language prescription and standardisation</i>. Routledge &amp; Kegan Paul.</p>
         <p>Selfe, C. L., &amp; Selfe, R. J., Jr. (1994). The politics of the interface: Power and its exercise in electronic contact zones. <i>College Composition and Communication, 45</i>(4), 480–504.</p>
         <p>Young, V. A. (2010). Should writers use they own English? <i>Iowa Journal of Cultural Studies, 12</i>(1), 110–117.</p>
@@ -516,12 +460,11 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 </section>
 </main>
 
-<footer class="pk-hide">
+<footer >
   <div class="wrap">
     <p class="by">Made by Sasha Ampuero</p>
     <p>ISP350H5: Writing Technologies, University of Toronto Mississauga, Fall 2026. This page remediates an academic essay, “Who Does Your Screen Assume You Are? A Rhetorical Analysis of Microsoft Word's Spell-Checker,” for teachers <span class="cite">(Bolter, 2001)</span>.</p>
-    <p><b>Credits.</b> The mock word processor is a generic imitation built for this page. It is not made by or affiliated with Microsoft. Word list: Hunspell en_US dictionary (SCOWL), used under its open-source licence. Typefaces: Fraunces and Atkinson Hyperlegible (SIL Open Font License), via Google Fonts. No images, audio or video are used.</p>
-    <p><b>Accessibility.</b> A page complaining about red underlines that only worked if you could see red would be a bit rich, so every flagged word is also listed as a button beside the document. The menus and the language dialog work from the keyboard (arrow keys, Enter, Escape), and the squiggles hold still if your device asks for reduced motion. Your browser's own spell-checker is switched off on this page. It seemed only fair.</p>
+    <p><b>Credits.</b> The mock word processor is a generic imitation built for this page. The red-underline word list comes from the Hunspell en_US dictionary (SCOWL). Typefaces: Fraunces and Atkinson Hyperlegible (SIL Open Font License), via Google Fonts.</p>
     <!-- AI use statement: to be added -->
   </div>
 </footer>
@@ -554,11 +497,11 @@ const editor = $('#editor');
 /* ---------------- data ---------------- */
 const PROMPTS = {
   a: { text: "Wallahi, mans didn't take your phone. My favourite colour is blue.",
-       task: "<strong>Your student</strong> is writing a Grade 10 personal narrative. This is the exact sentence from the Word test. Add a sentence or two of your own in the same voice (the word bank can help), then deal with whatever gets underlined." },
+       task: "<strong>Your student</strong> is writing a Grade 10 personal narrative. This is the exact sentence from the Word test. Add a sentence or two of your own in the same voice (the word bank can help if unfamiliar with MTE), then deal with whatever gets underlined." },
   b: { text: "Mans has been reading Selfe and Selfe all week, and the argument is bare convincing, ahlie. Wallahi, the interface treats every ting outside standard English as an error. When I message my fam in the 6ix, nobody needs a dictionary to understand me. Word, however, does not share that context.",
-       task: "<strong>This paragraph</strong> mixes MTE with academic English, the way a code-meshing student might. It was tested in Word word for word. Notice which words get flagged and which don't." },
+       task: "<strong>This paragraph</strong> mixes MTE with academic English and was tested in Word exactly as written. Which words get flagged, and which don't?" },
   c: { text: "",
-       task: "<strong>Try your own students' words.</strong> Type or paste a sentence (with names removed). Words from the audit behave exactly as Word did. Everything else is checked against an open-source English word list." }
+       task: "<strong>Try your own students' words.</strong> Type or paste a sentence. Words outside the audit are checked against an open-source word list, so results are close to Word's but not exact." }
 };
 // Audit-verified behaviour (Word for Mac 16.88, English (Canada))
 const AUDIT_FLAG = new Set(["wallahi","ahlie"]);
@@ -595,7 +538,6 @@ async function loadDict(){
     }
     DICT = set;
     render(true);
-    renderME();
   }catch(e){ console.warn("Word list unavailable; using audit words only.", e); }
 }
 function known(w){
@@ -734,7 +676,8 @@ function mission(n, result){
 }
 
 /* ---------------- menus ---------------- */
-let openMenu = null, returnFocus = null;
+let openMenu = null, returnFocus = null, menuAnchor = null;
+const touch = matchMedia('(pointer: coarse)').matches;
 function placeMenu(menu, rect){
   menu.hidden = false;
   const mw = menu.offsetWidth, mh = menu.offsetHeight;
@@ -748,7 +691,7 @@ function closeMenus(restore=true){
   document.querySelectorAll('.flag.active').forEach(e => e.classList.remove('active'));
   $('#toolsBtn').setAttribute('aria-expanded','false');
   if (openMenu && restore && returnFocus) returnFocus.focus({preventScroll:true});
-  openMenu = null;
+  openMenu = null; menuAnchor = null;
 }
 function wireMenuKeys(menu){
   menu.addEventListener('keydown', e => {
@@ -782,7 +725,9 @@ function openCtx(idx, anchor, fromKeyboard, counted = true){
     (fromList && sugg.length ? `<div class="foot">Suggestions here come from this page's word list, not from Word.</div>` : "");
   m.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => ctxAction(idx, b.dataset.act, b.dataset.s)));
   returnFocus = anchor || editor;
-  placeMenu(m, (span || anchor || editor).getBoundingClientRect());
+  menuAnchor = () => (editor.querySelector('.flag.active') || (anchor && anchor.isConnected ? anchor : editor)).getBoundingClientRect();
+  if (touch && document.activeElement === editor) editor.blur();
+  placeMenu(m, menuAnchor());
   openMenu = m;
   menuItems(m)[0]?.focus({preventScroll:true});
   log(`Opened the spelling menu on “<b>${esc(f.word)}</b>”. <i>${counted ? "1 click." : "Alt+F7, not counted."}</i>`, "hot");
@@ -852,7 +797,8 @@ $('#toolsBtn').addEventListener('click', e => {
   m.innerHTML = TOOLS.map(([n,on]) => `<button type="button" role="menuitem" ${on?'data-lang="1"':'aria-disabled="true"'}>${n}</button>`).join("");
   m.querySelector('[data-lang]').addEventListener('click', () => { click(1); closeMenus(false); openDialog(); log(`Tools → Language… <i>2 clicks so far.</i>`, "hot"); });
   returnFocus = $('#toolsBtn'); $('#toolsBtn').setAttribute('aria-expanded','true');
-  placeMenu(m, $('#toolsBtn').getBoundingClientRect()); openMenu = m;
+  menuAnchor = () => $('#toolsBtn').getBoundingClientRect();
+  placeMenu(m, menuAnchor()); openMenu = m;
   m.querySelector('[data-lang]').focus({preventScroll:true});
 });
 
@@ -1017,11 +963,18 @@ function nextFlag(){
 }
 $('#nextFlag').addEventListener('click', nextFlag);
 
-document.addEventListener('mousedown', e => {
-  if (openMenu && !openMenu.contains(e.target) && e.target !== $('#toolsBtn')) closeMenus(false);
+document.addEventListener('pointerdown', e => {
+  if (openMenu && !openMenu.contains(e.target) && e.target !== $('#toolsBtn') && !e.target.closest('.flag, #flaglist')) closeMenus(false);
 });
-addEventListener('resize', () => closeMenus(false));
-addEventListener('scroll', () => { if (openMenu) closeMenus(false); }, {passive:true});
+function reposition(){
+  if (!openMenu || !menuAnchor) return;
+  const r = menuAnchor();
+  if (r.bottom < 0 || r.top > innerHeight) return closeMenus(false);
+  placeMenu(openMenu, r);
+}
+addEventListener('resize', reposition);
+addEventListener('scroll', reposition, {passive:true});
+if (window.visualViewport){ visualViewport.addEventListener('resize', reposition); visualViewport.addEventListener('scroll', reposition); }
 
 /* word bank */
 const bank = document.querySelector('.bank');
@@ -1042,7 +995,10 @@ BANK.forEach(([w, g]) => {
     const post = after && !/^[\s.,!?]/.test(after) ? " " : "";
     editor.textContent = before + pre + w + post + after;
     const c = (before + pre + w + post).length;
-    editor.focus(); render(false); setCaret(c); lastCaret = c;
+    if (!touch) editor.focus();
+    render(false);
+    if (document.activeElement === editor) setCaret(c);
+    lastCaret = c;
     show();
   });
   bank.appendChild(b);
@@ -1069,25 +1025,9 @@ $('#resetBtn').addEventListener('click', () => {
   loadPrompt(S.prompt);
 });
 
-/* Middle English demo */
-const ME = ["such","swich","sich","sech","soch","suche","swiche"];
-let meOn = false;
-function renderME(){
-  $('#meForms').innerHTML = ME.map(w => `<span class="${meOn && DICT && !known(w) ? "flag" : ""}">${w}</span>`).join("");
-  if (meOn){
-    const n = DICT ? ME.filter(w => !known(w)).length : 0;
-    $('#meNote').textContent = DICT ? `${n} of ${ME.length} spellings flagged. Every one was in use in Middle English.` : "Word list still loading…";
-  } else $('#meNote').textContent = "";
-}
-$('#meBtn').addEventListener('click', () => { meOn = !meOn; $('#meBtn').setAttribute('aria-pressed', String(meOn)); $('#meBtn').textContent = meOn ? "Turn the spell-checker off" : "Run today's spell-checker on them"; renderME(); });
-
-/* print toolkit */
-$('#printKit').addEventListener('click', () => { document.body.classList.add('print-kit'); print(); });
-addEventListener('afterprint', () => document.body.classList.remove('print-kit'));
 
 /* init */
 loadPrompt("a");
-renderME();
 loadDict();
 })();
 </script>
