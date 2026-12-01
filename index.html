@@ -307,7 +307,7 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
             <div class="stat gold"><b id="nClicks">0</b><span>clicks spent on the spell-checker</span></div>
           </div>
           <div class="pbar" role="img" id="pbar" aria-label="Planning bar"><div class="you" id="pYou" style="flex-grow:1"></div><div class="screen" id="pScreen" style="flex-grow:0"></div></div>
-          <div class="pbar-legend"><span><i style="background:#cfc7b8"></i>Words you added: <b id="nWords">0</b></span><span><i style="background:var(--red)"></i>Spell-checker clicks</span></div>
+          <div class="pbar-legend"><span><i style="background:#cfc7b8"></i>Words you added: <b id="nWords">0</b></span><span><i style="background:var(--red)"></i>Spell-checker clicks: <b id="nClicks2">0</b></span></div>
           <p class="note" style="margin-top:8px">Planning bar: Not an official test result, but an illustration showing how many words you typed, and how many clicks the Word processor asked for (add to dictionary, suggestions, etc.)</p>
         </section>
         <section>
@@ -630,6 +630,7 @@ function updatePanel(){
   $('#wc').textContent = wc + (wc===1?" word":" words");
   $('#nFlags').textContent = flags.length;
   $('#nClicks').textContent = S.clicks;
+  $('#nClicks2').textContent = S.clicks;
   const added = Math.max(0, wc - S.baseWords);
   $('#nWords').textContent = added;
   const you = added, scr = S.clicks;
