@@ -227,6 +227,16 @@ blockquote{margin:12px 0;padding:6px 16px;border-left:3px solid var(--accent);co
 footer{padding:40px 0 60px;color:var(--muted);font-size:.92rem}
 footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 
+/* ---------- step four extras ---------- */
+.kit .card ol{padding-left:1.3em;margin:0 0 1em;font-size:.97rem;color:#dcd6cb}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.dl b{min-width:9.5em}
+.dl .btn{font-size:.85rem;padding:.35em .9em}
+details.howto{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:6px 0 0}
+details.howto summary{font:700 .98rem/1.3 var(--body);padding:12px 0}
+details.howto .inner{padding:0 0 6px}
+
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -377,21 +387,20 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
   <div class="wrap">
     <div class="step-head">
       <p class="eyebrow">Step four</p>
-      <h2 id="h-kit">For your classroom on Monday</h2>
-      <p>The goal isn't to ban spell-check. It's to make proofreading a choice students make at the end, not a judgment the screen hands down while they're still thinking.</p>
+      <h2 id="h-kit">What can we do?</h2>
+      <p>The goal isn't to ban spell-check. It's to make proofreading a choice students make at the end, not a judgment the screen hands down while they're still thinking. The key ideas are here. The class activities are in the kit.</p>
     </div>
     <div class="kit">
       <article class="card">
-        <h3>Turn the line off while students draft</h3>
-        <p><b>Google Docs</b></p>
-        <p class="path">Tools<span class="sep">›</span>Spelling and grammar<span class="sep">›</span>clear “Show spelling suggestions” and “Show grammar suggestions”</p>
-        <p><b>Word for Mac</b></p>
-        <p class="path">Word menu<span class="sep">›</span>Preferences<span class="sep">›</span>Spelling &amp; Grammar<span class="sep">›</span>clear “Check spelling as you type”</p>
-        <p><b>Word for Windows</b></p>
-        <p class="path">File<span class="sep">›</span>Options<span class="sep">›</span>Proofing<span class="sep">›</span>clear “Check spelling as you type”</p>
-        <p><b>Word for the web</b></p>
-        <p class="path">Select the text<span class="sep">›</span>Review<span class="sep">›</span>Editor<span class="sep">›</span>Set Proofing Language<span class="sep">›</span>“Don't check spelling or grammar”</p>
-        <p class="note">Menu names can change between versions. Checked against Google and Microsoft support pages, November 2026.</p>
+        <h3>Download the classroom kit</h3>
+        <p class="big">Two documents, ready for Monday.</p>
+        <ul>
+          <li><b>Student handout:</b> the test sentence, three questions about why “mans” passed and “Wallahi” didn't, a keep / fix / ask chart and space for class-dictionary words.</li>
+          <li><b>Teacher guide:</b> a 15-minute lesson plan and the class activities: <b>build a class dictionary</b> and <b>“write it your way,”</b> an assignment where students write in their own English and decide what to do with every flag.</li>
+        </ul>
+        <p class="dl"><b>Student handout</b> <a class="btn primary" href="kit/student-handout.pdf" download>PDF</a> <a class="btn" href="kit/student-handout.docx" download>Word</a></p>
+        <p class="dl"><b>Teacher guide</b> <a class="btn primary" href="kit/teacher-guide.pdf" download>PDF</a> <a class="btn" href="kit/teacher-guide.docx" download>Word</a></p>
+        <p class="note">Print the PDF as is, or open the Word file to make it your own.</p>
       </article>
       <article class="card">
         <h3>An idea for classrooms—Make proofreading the last step, and a chosen one</h3>
@@ -400,6 +409,16 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
           <li>During that pass, students decide on each flag: <b>keep</b> it (a deliberate choice), <b>fix</b> it (a real typo) or <b>ask</b> about it.</li>
           <li>Ask students to note one word they kept on purpose and why. That turns a correction into a rhetorical decision.</li>
         </ul>
+        <details class="howto">
+          <summary>How to turn checking off while students draft</summary>
+          <div class="inner">
+            <p class="path"><b>Google Docs:</b> Tools<span class="sep">›</span>Spelling and grammar<span class="sep">›</span>clear “Show spelling suggestions” and “Show grammar suggestions”</p>
+            <p class="path"><b>Word for Mac:</b> Word menu<span class="sep">›</span>Preferences<span class="sep">›</span>Spelling &amp; Grammar<span class="sep">›</span>clear “Check spelling as you type”</p>
+            <p class="path"><b>Word for Windows:</b> File<span class="sep">›</span>Options<span class="sep">›</span>Proofing<span class="sep">›</span>clear “Check spelling as you type”</p>
+            <p class="path"><b>Word for the web:</b> Select the text<span class="sep">›</span>Review<span class="sep">›</span>Editor<span class="sep">›</span>Set Proofing Language<span class="sep">›</span>“Don't check spelling or grammar”</p>
+            <p class="note">Menu names can change between versions. Checked against Google and Microsoft support pages, November 2026.</p>
+          </div>
+        </details>
       </article>
     </div>
   </div>
@@ -463,11 +482,13 @@ footer .by{font:700 1.15rem var(--display);color:var(--text);margin-bottom:6px}
 <footer >
   <div class="wrap">
     <p class="by">Made by Sasha Ampuero</p>
+    <p>Revised December 2026. <a href="original/">See the original version (submitted November 29, 2026)</a>.</p>
     <p>ISP350H5: Writing Technologies, University of Toronto Mississauga, Fall 2026. This page remediates an academic essay, “Who Does Your Screen Assume You Are? A Rhetorical Analysis of Microsoft Word's Spell-Checker,” for teachers <span class="cite">(Bolter, 2001)</span>.</p>
     <p><b>Credits.</b> The mock word processor is a generic imitation built for this page. The red-underline word list comes from the Hunspell en_US dictionary (SCOWL). Typefaces: Fraunces and Atkinson Hyperlegible (SIL Open Font License), via Google Fonts.</p>
     <!-- AI use statement: to be added -->
   </div>
 </footer>
+
 
 <!-- floating UI -->
 <div class="menu" id="ctx" role="menu" aria-label="Spelling" hidden></div>
